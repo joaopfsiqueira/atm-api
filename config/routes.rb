@@ -4,11 +4,10 @@ Rails.application.routes.draw do
   # POST /api/v1/balance
   namespace :api do
     namespace :v1 do
-      namespace :bank_accounts do
         get "balance", to: "balance#show"
         post "balance", to: "balance#create"
         post "withdraw", to: "balance#withdraw"
-      end
+        post "deposit", to: "deposit#create"
     end
   end
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
