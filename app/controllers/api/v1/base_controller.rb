@@ -1,6 +1,6 @@
 module Api
   module V1
-    class BalanceController < BaseController
+    class BaseController < ApplicationController
         before_action :find_bank_account
 
     private
