@@ -1,7 +1,11 @@
 module Api
   module V1
-    class BaseController < ApplicationController
-      def show
+    class BalanceController < BaseController
+        before_action :find_bank_account
+
+    private
+
+      def find_bank_account
         @bank_account = BankAccount.find_by_account_number(params[:account_number])
         if @bank_account
           render json: { balance: @bank_account.balance }, status: :ok
