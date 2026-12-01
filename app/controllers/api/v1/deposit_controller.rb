@@ -10,6 +10,7 @@ module Api
               }
             else
               @bank_account.balance += deposit_amount
+              @bank_account.save
               render json: {
                 message: "Deposit successful"
               }
