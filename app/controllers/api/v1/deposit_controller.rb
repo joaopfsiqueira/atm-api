@@ -2,11 +2,11 @@ module Api
   module V1
     class DepositController < BaseController
         def create
-          if params[:ammount].present?
-            deposit_amount = params[:ammount].to_f
-            if deposit_amount typeof != Numeric || deposit_amount <= 0
+          if params[:amount].present?
+            deposit_amount = params[:amount].to_f
+            if deposit_amount.is_a?(Numeric)
               render json: {
-                message: "Invalid deposit amount"
+                message: "Invalid deposit amount #{deposit_amount}. Please provide a valid numeric value."
               }
             else
               @bank_account.balance += deposit_amount
